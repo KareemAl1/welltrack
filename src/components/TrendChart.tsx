@@ -9,6 +9,7 @@ import {
   XAxis,
   YAxis,
 } from "recharts";
+import type { AxisDomain } from "recharts/types/util/types";
 
 type Tone = "rose" | "amber" | "teal" | "violet";
 
@@ -70,7 +71,7 @@ export default function TrendChart({
               axisLine={{ stroke: "#EFECE6" }}
               tickLine={false}
               width={32}
-              domain={yDomain ?? "auto"}
+              domain={yDomain as AxisDomain | undefined}
             />
             <Tooltip
               contentStyle={{
